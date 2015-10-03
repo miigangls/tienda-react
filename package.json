@@ -1,0 +1,16 @@
+{
+  "name": "tienda-react",
+  "version": "1.0.0",
+  "description": "Tienda con carrito hecha con React 0.14, Node.js y MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Miguel Angel",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.14.1",
+    "express": "^4.13.3",
+    "mysql": "^2.9.0"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+npm-debug.log
+.env
+docker/
+docker-compose.yml
+.dockerignore
+.DS_Store
