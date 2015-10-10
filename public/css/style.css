@@ -1,0 +1,17 @@
+/*=============================================
+Estilos de la tienda
+=============================================*/
+
+body{
+	background:#f4f6f9;
+}
+
+.navbar{
+	border-radius:0;
+}
+
+.producto .precio{
+	font-size:20px;
+	font-weight:bold;
+	color:#d9534f;
+}
