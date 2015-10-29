@@ -98,8 +98,13 @@ var Tienda = React.createClass({
 		return {
 			productos: [],
 			carrito: [],
-			mensaje: ''
+			mensaje: '',
+			busqueda: ''
 		};
+	},
+
+	buscar: function(evento){
+		this.setState({ busqueda: evento.target.value });
 	},
 
 	componentDidMount: function(){
@@ -182,7 +187,13 @@ var Tienda = React.createClass({
 
 	render: function(){
 
-		var productos = this.state.productos.map(function(producto){
+		var busqueda = this.state.busqueda.toLowerCase();
+
+		var visibles = this.state.productos.filter(function(producto){
+			return producto.nombre.toLowerCase().indexOf(busqueda) !== -1;
+		});
+
+		var productos = visibles.map(function(producto){
 			return (
 				<Producto
 					key={producto.id}
@@ -197,6 +208,14 @@ var Tienda = React.createClass({
 					{this.state.mensaje &&
 						<div className="alert alert-success">{this.state.mensaje}</div>
 					}
+					<div className="form-group">
+						<input
+							type="text"
+							className="form-control"
+							placeholder="Buscar producto..."
+							value={this.state.busqueda}
+							onChange={this.buscar} />
+					</div>
 					{productos}
 				</div>
 				<div className="col-md-4">
