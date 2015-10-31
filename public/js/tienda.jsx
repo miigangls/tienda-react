@@ -37,10 +37,22 @@ var Carrito = React.createClass({
 
 	render: function(){
 
+		var unidades = 0;
+
+		this.props.items.forEach(function(item){
+			unidades += item.cantidad;
+		});
+
+		var encabezado = (
+			<span>
+				Carrito <span className="badge">{unidades}</span>
+			</span>
+		);
+
 		if(this.props.items.length === 0){
 			return (
 				<div className="panel panel-info">
-					<div className="panel-heading">Carrito</div>
+					<div className="panel-heading">{encabezado}</div>
 					<div className="panel-body text-muted">El carrito está vacío</div>
 				</div>
 			);
@@ -70,7 +82,7 @@ var Carrito = React.createClass({
 
 		return (
 			<div className="panel panel-info">
-				<div className="panel-heading">Carrito</div>
+				<div className="panel-heading">{encabezado}</div>
 				<table className="table">
 					<tbody>
 						{filas}
