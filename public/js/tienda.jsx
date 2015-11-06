@@ -96,6 +96,9 @@ var Carrito = React.createClass({
 					<button className="btn btn-success btn-block" onClick={this.props.onComprar}>
 						Comprar
 					</button>
+					<button className="btn btn-default btn-block" onClick={this.props.onVaciar}>
+						Vaciar carrito
+					</button>
 				</div>
 			</div>
 		);
@@ -167,6 +170,10 @@ var Tienda = React.createClass({
 
 	},
 
+	vaciar: function(){
+		this.setState({ carrito: [], mensaje: '' });
+	},
+
 	comprar: function(){
 
 		var items = this.state.carrito.map(function(item){
@@ -234,7 +241,8 @@ var Tienda = React.createClass({
 					<Carrito
 						items={this.state.carrito}
 						onQuitar={this.quitar}
-						onComprar={this.comprar} />
+						onComprar={this.comprar}
+						onVaciar={this.vaciar} />
 				</div>
 			</div>
 		);
